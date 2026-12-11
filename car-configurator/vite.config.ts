@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
 // Deployed under https://yuratadevosyan.github.io/three-js-and-animations/car-configurator/
-export const BASE_PATH = '/three-js-and-animations/car-configurator/';
+export const BASE_PATH = '/';
 
 export default defineConfig({
   base: BASE_PATH,

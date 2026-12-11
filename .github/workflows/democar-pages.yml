@@ -1,0 +1,42 @@
+name: Deploy democar to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'car-configurator/**'
+      - '.github/workflows/democar-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: car-configurator/package-lock.json
+      - name: Build car configurator
+        working-directory: car-configurator
+        run: |
+          npm ci
+          npm run build
+          npx -y @gltf-transform/cli optimize public/models/bmw-m3-gtr.glb dist/models/bmw-m3-gtr.glb --compress draco --texture-compress webp
+          npx -y @gltf-transform/cli optimize public/models/wheels/tuner-wheel-3.glb dist/models/wheels/tuner-wheel-3.glb --compress draco --texture-compress webp
+          echo "democar.naiamstudio.com" > dist/CNAME
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: car-configurator/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
