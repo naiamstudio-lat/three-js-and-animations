@@ -60,16 +60,16 @@ export function CarConfigurator() {
 
       {/* Overlay UI — children opt back into pointer events */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-5 top-5">
+        <div className="absolute left-3 top-3 sm:left-5 sm:top-5">
           <Brand />
         </div>
-        <div className="pointer-events-auto absolute right-5 top-5 flex items-center gap-2">
+        <div className="pointer-events-auto absolute right-3 top-3 flex items-center gap-1.5 sm:right-5 sm:top-5 sm:gap-2">
           <Toolbar />
           <About />
         </div>
 
         <div
-          className="absolute left-1/2 top-20 -translate-x-1/2 lg:top-auto lg:bottom-6"
+          className="absolute left-1/2 top-16 -translate-x-1/2 sm:top-20 lg:top-auto lg:bottom-6"
         >
           <ViewBar />
         </div>

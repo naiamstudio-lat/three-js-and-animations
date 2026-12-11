@@ -1,5 +1,5 @@
-import { Check, Pipette } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { Check, ChevronDown, Pipette } from 'lucide-react';
+import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 
 import {
   BEAM_MODES,
@@ -90,29 +90,71 @@ export function ConfiguratorPanel() {
     setScene,
   } = useConfig();
 
+  const [open, setOpen] = useState(true);
+  const dragStart = useRef<number | null>(null);
+  const dragged = useRef(false);
+
+  const onHeaderPointerDown = (e: PointerEvent) => {
+    dragStart.current = e.clientY;
+    dragged.current = false;
+  };
+  const onHeaderPointerMove = (e: PointerEvent) => {
+    if (dragStart.current === null) return;
+    const dy = e.clientY - dragStart.current;
+    if (Math.abs(dy) > 36) {
+      dragged.current = true;
+      setOpen(dy < 0);
+      dragStart.current = null;
+    }
+  };
+  const onHeaderClick = () => {
+    if (!dragged.current) setOpen((v) => !v);
+    dragged.current = false;
+  };
+
   const customActive = paint.id === 'custom';
   const finishCustomActive = wheelFinish.id === 'custom';
 
   return (
     <div
       data-ui-enter="panel"
-      className="glass pointer-events-auto flex max-h-[44vh] w-full flex-col overflow-hidden rounded-2xl lg:h-full lg:max-h-full lg:w-[360px]"
+      className="glass pointer-events-auto flex max-h-[52vh] w-full flex-col overflow-hidden rounded-2xl lg:h-full lg:max-h-full lg:w-[360px]"
     >
-      {/* Header / live summary */}
-      <div className="flex shrink-0 items-center justify-between border-b border-white/8 px-5 py-4">
+      {/* Header / live summary — tap or drag to collapse on small screens */}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-label={open ? 'Hide configurator panel' : 'Show configurator panel'}
+        onPointerDown={onHeaderPointerDown}
+        onPointerMove={onHeaderPointerMove}
+        onClick={onHeaderClick}
+        className="relative flex w-full shrink-0 touch-none items-center justify-between border-b border-white/8 px-5 py-3.5 text-left lg:cursor-default lg:py-4"
+      >
+        <span className="absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-white/25 lg:hidden" />
         <div className="min-w-0">
           <p className="text-[11px] uppercase tracking-[0.3em] text-white/40">Your build</p>
           <p className="mt-0.5 truncate text-sm font-medium text-white">
             {paint.name} · {wheelStyle.name}
           </p>
         </div>
-        <span
-          className="h-8 w-8 shrink-0 rounded-full border border-white/20 shadow-inner"
-          style={{ background: paint.hex }}
-        />
-      </div>
+        <span className="flex shrink-0 items-center gap-2">
+          <span
+            className="h-8 w-8 rounded-full border border-white/20 shadow-inner"
+            style={{ background: paint.hex }}
+          />
+          <ChevronDown
+            size={18}
+            className={cn('text-white/50 transition-transform duration-300 lg:hidden', !open && 'rotate-180')}
+          />
+        </span>
+      </button>
 
-      <div className="no-scrollbar min-h-0 flex-1 divide-y divide-white/8 overflow-y-auto">
+      <div
+        className={cn(
+          'no-scrollbar min-h-0 flex-1 divide-y divide-white/8 overflow-y-auto',
+          !open && 'hidden lg:block',
+        )}
+      >
         {/* Paint */}
         <Section index="01" title="Paint" hint={paint.name}>
           <div className="grid grid-cols-8 gap-2 lg:grid-cols-6">

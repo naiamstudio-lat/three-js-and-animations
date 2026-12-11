@@ -7,8 +7,8 @@ export function Brand() {
       className="pointer-events-none select-none"
     >
       <div className="flex items-center gap-3">
-<NaiamLogo className="h-10 w-[100px] shrink-0" />
-        <div className="leading-tight">
+<NaiamLogo className="h-8 w-[80px] shrink-0 sm:h-10 sm:w-[100px]" />
+        <div className="hidden leading-tight min-[560px]:block">
           <p className="text-[11px] font-medium uppercase tracking-[0.4em] text-white/45">
             Configurator
           </p>

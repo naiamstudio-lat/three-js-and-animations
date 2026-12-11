@@ -23,7 +23,7 @@ export function IconButton({
       aria-pressed={active}
       title={label}
       className={cn(
-        'group relative grid h-11 w-11 place-items-center rounded-xl border transition-all duration-300',
+        'group relative grid h-9 w-9 place-items-center rounded-xl border transition-all duration-300 sm:h-11 sm:w-11',
         'border-white/10 text-white/70 hover:text-white hover:border-white/20',
         active
           ? 'border-neon/50 bg-neon/10 text-neon shadow-[0_0_22px_-4px_rgba(61,215,255,0.65)]'
