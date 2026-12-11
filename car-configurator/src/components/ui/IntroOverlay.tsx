@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { NaiamLogo } from '@/components/ui/NaiamLogo';
 
 /** A brief cinematic boot screen that wipes away to reveal the garage. */
 export function IntroOverlay() {
@@ -30,11 +31,7 @@ export function IntroOverlay() {
       className="absolute inset-0 z-50 grid place-items-center bg-ink"
     >
       <div className="flex flex-col items-center gap-5 px-6">
-        <img
-          src={`${import.meta.env.BASE_URL}naiam-logo.png`}
-          alt="Naiam Studio"
-          className="h-20 w-auto sm:h-24"
-        />
+<NaiamLogo className="h-20 w-[200px] sm:h-24 sm:w-[240px]" />
         <div className="text-center">
           <p className="text-shadow-glow text-2xl font-semibold tracking-tight text-white">
             Demo car from Naiam Studio
