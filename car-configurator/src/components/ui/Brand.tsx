@@ -5,9 +5,11 @@ export function Brand() {
       className="pointer-events-none select-none"
     >
       <div className="flex items-center gap-3">
-        <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-xs font-bold tracking-widest text-neon">
-          M
-        </span>
+        <img
+          src={`${import.meta.env.BASE_URL}naiam-logo.png`}
+          alt="Naiam Studio"
+          className="h-10 w-auto shrink-0"
+        />
         <div className="leading-tight">
           <p className="text-[11px] font-medium uppercase tracking-[0.4em] text-white/45">
             Configurator

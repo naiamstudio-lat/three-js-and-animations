@@ -29,12 +29,17 @@ export function IntroOverlay() {
       ref={root}
       className="absolute inset-0 z-50 grid place-items-center bg-ink"
     >
-      <div className="flex flex-col items-center gap-5">
+      <div className="flex flex-col items-center gap-5 px-6">
+        <img
+          src={`${import.meta.env.BASE_URL}naiam-logo.png`}
+          alt="Naiam Studio"
+          className="h-20 w-auto sm:h-24"
+        />
         <div className="text-center">
-          <p className="text-[11px] uppercase tracking-[0.5em] text-white/40">
-            Need for Speed Garage
+          <p className="text-shadow-glow text-2xl font-semibold tracking-tight text-white">
+            Demo car from Naiam Studio
           </p>
-          <p className="text-shadow-glow mt-2 text-2xl font-semibold tracking-tight text-white">
+          <p className="mt-2 text-[11px] uppercase tracking-[0.5em] text-white/40">
             BMW E46 Configurator
           </p>
         </div>
